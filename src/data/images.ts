@@ -82,7 +82,7 @@ import wrapAloo from "@/assets/menu/wrap-aloo.webp?picture"
 import wrapPaneer from "@/assets/menu/wrap-paneer.webp?picture"
 import wrapVeg from "@/assets/menu/wrap-veg.webp?picture"
 
-/** A photo with responsive AVIF/WebP/JPEG sources generated at build time. */
+/** A photo with responsive WebP sources and a JPEG fallback generated at build time. */
 export interface ImageAsset {
   /** `cafe`: real photo of the café's own food; `stock`: representative Unsplash photo. */
   origin: "cafe" | "stock"

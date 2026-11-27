@@ -26,7 +26,7 @@ interface SmartImageProps {
 }
 
 /**
- * Responsive `<picture>` with AVIF/WebP sources and a JPEG fallback.
+ * Responsive `<picture>` with WebP sources and a JPEG fallback (AVIF supported if added).
  * Paints the dominant colour while loading, fades in on load, and shows a
  * tidy placeholder instead of a broken image if loading fails.
  * Stock photos get a subtle warm grade; real café photos are never altered.

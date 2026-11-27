@@ -59,7 +59,8 @@ export default defineConfig(({ mode }) => {
           if (!preset) return new URLSearchParams()
           return new URLSearchParams({
             w: IMAGE_PRESETS[preset],
-            format: "avif;webp;jpg",
+            // AVIF measured 10–40% larger than WebP for these (already lossy) sources, so WebP + JPEG fallback.
+            format: "webp;jpg",
             quality: "62",
             as: "picture",
           })
