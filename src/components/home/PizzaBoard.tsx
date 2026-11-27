@@ -1,5 +1,5 @@
 import { SmartImage } from "@/components/media/SmartImage"
-import { motion } from "motion/react"
+import { m } from "motion/react"
 import { ArrowRight } from "lucide-react"
 import { Link } from "react-router"
 import { SectionHeading } from "@/components/home/SectionHeading"
@@ -34,7 +34,7 @@ export function PizzaBoard({ onSelect }: { onSelect: (item: MenuItem) => void })
             }
             description="Every pizza comes small, medium or large — choose your size and add extra cheese or toppings."
           />
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.94 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -42,7 +42,7 @@ export function PizzaBoard({ onSelect }: { onSelect: (item: MenuItem) => void })
             className="relative mt-10 hidden aspect-square max-w-md overflow-hidden rounded-full border-8 border-cream/5 lg:block"
           >
             <SmartImage asset={images["cafe-cheese-pizza"]} alt={images["cafe-cheese-pizza"].alt ?? ""} sizes="448px" className="size-full" />
-          </motion.div>
+          </m.div>
         </div>
 
         <div>

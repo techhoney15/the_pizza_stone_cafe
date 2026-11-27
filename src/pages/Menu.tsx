@@ -1,6 +1,6 @@
 import { SmartImage } from "@/components/media/SmartImage"
 import { useDeferredValue, useMemo, useRef, useState } from "react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, m } from "motion/react"
 import { Clock, Phone, SearchX } from "lucide-react"
 import { useSearchParams } from "react-router"
 import { AddOnPanel } from "@/components/food/AddOnPanel"
@@ -58,22 +58,22 @@ export default function Menu() {
         <SmartImage asset={images["cafe-paneer-pizza"]} alt="" sizes="100vw" className="absolute inset-0 opacity-25" />
         <div className="absolute inset-0 bg-gradient-to-b from-oven/60 via-oven/70 to-oven" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-xs font-semibold tracking-[0.35em] text-gold uppercase"
           >
             {site.taglines[1]}
-          </motion.p>
-          <motion.h1
+          </m.p>
+          <m.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08 }}
             className="mt-4 text-5xl font-semibold sm:text-7xl"
           >
             The Menu
-          </motion.h1>
-          <motion.div
+          </m.h1>
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
@@ -88,7 +88,7 @@ export default function Menu() {
             <a href={site.phoneHref} className="flex items-center gap-2 hover:text-gold">
               <Phone className="size-4 text-gold" /> {site.phone}
             </a>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -106,7 +106,7 @@ export default function Menu() {
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={viewKey}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -133,7 +133,7 @@ export default function Menu() {
             ) : (
               <MenuCategory category={categoryById[active]} items={itemsByCategory(active)} onSelect={setSelected} />
             )}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 

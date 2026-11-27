@@ -1,5 +1,5 @@
 import { SmartImage } from "@/components/media/SmartImage"
-import { motion } from "motion/react"
+import { m } from "motion/react"
 import { categories } from "@/data/categories"
 import { images } from "@/data/images"
 import { itemsByCategory, menuItems } from "@/data/menu"
@@ -18,7 +18,7 @@ export function Intro() {
   return (
     <section id="intro" className="relative overflow-hidden py-20 sm:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-20 lg:px-8">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -34,18 +34,18 @@ export function Intro() {
           <span className="absolute -top-5 -left-3 rotate-[-6deg] rounded-full bg-tomato px-5 py-2 font-display text-lg text-cream italic shadow-lg">
             Good vibes
           </span>
-        </motion.div>
+        </m.div>
 
         <div>
-          <motion.p
+          <m.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             className="text-xs font-semibold tracking-[0.35em] text-basil uppercase"
           >
             Welcome to {site.name}
-          </motion.p>
-          <motion.h2
+          </m.p>
+          <m.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -53,8 +53,8 @@ export function Intro() {
             className="mt-4 text-4xl leading-[1.05] font-semibold text-balance sm:text-6xl"
           >
             Great pizza, <em className="text-tomato-deep">good coffee</em> &amp; everything in between.
-          </motion.h2>
-          <motion.div
+          </m.h2>
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -69,11 +69,11 @@ export function Intro() {
               Pair them with a hot coffee or a frappuccino, cool off with a mojito or a shake, and finish with a chocolava
               or a brownie.
             </p>
-          </motion.div>
+          </m.div>
 
           <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
             {stats.map((s, i) => (
-              <motion.div
+              <m.div
                 key={s.label}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -84,7 +84,7 @@ export function Intro() {
                 <dt className="sr-only">{s.label}</dt>
                 <dd className="font-display text-3xl font-semibold text-tomato-deep tabular-nums">{s.value}</dd>
                 <dd className="mt-1 text-xs text-muted-foreground">{s.label}</dd>
-              </motion.div>
+              </m.div>
             ))}
           </dl>
         </div>

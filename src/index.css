@@ -477,3 +477,37 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Diagonal light sweep across a button on hover (pointer devices only). */
+@utility shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.8s var(--ease-brand);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::after {
+      transform: translateX(120%);
+    }
+  }
+}
+
+/* Animated underline for text links. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--dur-base) var(--ease-brand);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1.5px;
+  }
+}

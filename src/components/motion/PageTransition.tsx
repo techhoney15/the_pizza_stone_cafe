@@ -1,22 +1,27 @@
-import { useLayoutEffect, type ReactNode } from "react"
+import { useLayoutEffect, useState, type ReactNode } from "react"
 import { m } from "motion/react"
 import { useLocation, useNavigationType } from "react-router"
 import { pageVariants } from "@/lib/motion"
 import { readScrollPositions } from "@/lib/scroll"
 
 /**
- * Route transition wrapper (fade + slight rise). On new navigations it scrolls
- * to the top; on back/forward (POP) it restores the saved position.
+ * Route transition wrapper (fade + slight rise). Keyed by pathname in the layout,
+ * so it remounts per page but not when only search params change (menu filters).
+ * New navigations scroll to the top; back/forward (POP) restores the saved position.
  */
 export function PageTransition({ children }: { children: ReactNode }) {
   const location = useLocation()
   const navType = useNavigationType()
+  const [arrival] = useState(() => ({ key: location.key, hash: location.hash, pop: navType === "POP" }))
 
   useLayoutEffect(() => {
-    if (location.hash) return
-    const saved = navType === "POP" ? readScrollPositions()[location.key] : undefined
+    if (arrival.hash) {
+      document.getElementById(arrival.hash.slice(1))?.scrollIntoView()
+      return
+    }
+    const saved = arrival.pop ? readScrollPositions()[arrival.key] : undefined
     window.scrollTo({ top: saved ?? 0, behavior: "instant" })
-  }, [location.key, location.hash, navType])
+  }, [arrival])
 
   return (
     <m.div variants={pageVariants} initial="initial" animate="enter" exit="exit">

@@ -1,5 +1,5 @@
 import { SmartImage } from "@/components/media/SmartImage"
-import { motion } from "motion/react"
+import { m } from "motion/react"
 import { ArrowUpRight, Camera } from "lucide-react"
 import { categoryById } from "@/data/categories"
 import { images } from "@/data/images"
@@ -19,7 +19,7 @@ export function MenuCard({ item, onSelect, showCategory = false, className }: Me
   const image = images[item.image]
 
   return (
-    <motion.article
+    <m.article
       layout
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
@@ -73,6 +73,6 @@ export function MenuCard({ item, onSelect, showCategory = false, className }: Me
           </div>
         </div>
       </button>
-    </motion.article>
+    </m.article>
   )
 }

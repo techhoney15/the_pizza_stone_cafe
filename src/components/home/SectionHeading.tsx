@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { motion } from "motion/react"
+import { m } from "motion/react"
 import { cn } from "@/lib/utils"
 
 interface SectionHeadingProps {
@@ -14,7 +14,7 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ eyebrow, title, description, align = "left", tone = "dark", className, children }: SectionHeadingProps) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
@@ -37,6 +37,6 @@ export function SectionHeading({ eyebrow, title, description, align = "left", to
         )}
       </div>
       {children}
-    </motion.div>
+    </m.div>
   )
 }

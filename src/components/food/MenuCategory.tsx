@@ -1,5 +1,5 @@
 import { SmartImage } from "@/components/media/SmartImage"
-import { motion } from "motion/react"
+import { m } from "motion/react"
 import { AddOnPanel } from "@/components/food/AddOnPanel"
 import { CategoryIcon } from "@/components/food/CategoryIcon"
 import { MenuGrid } from "@/components/food/MenuGrid"
@@ -19,7 +19,7 @@ export function MenuCategory({ category, items, onSelect, showAddOns = true }: M
   const addOns = showAddOns ? addOnsForCategory(category.id) : []
 
   return (
-    <motion.section
+    <m.section
       id={category.id}
       aria-labelledby={`${category.id}-heading`}
       initial={{ opacity: 0 }}
@@ -59,6 +59,6 @@ export function MenuCategory({ category, items, onSelect, showAddOns = true }: M
       {addOns.map((group) => (
         <AddOnPanel key={group.id} group={group} className="mt-6" />
       ))}
-    </motion.section>
+    </m.section>
   )
 }

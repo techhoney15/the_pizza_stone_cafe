@@ -1,5 +1,5 @@
 import { SmartImage } from "@/components/media/SmartImage"
-import { motion } from "motion/react"
+import { m } from "motion/react"
 import { ArrowRight, ChevronDown, Clock, Phone } from "lucide-react"
 import { Link } from "react-router"
 import { buttonVariants } from "@/components/ui/button"
@@ -17,44 +17,44 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-oven/80 via-oven/20 to-transparent" />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 pt-32 pb-20 sm:px-6 sm:pb-24 lg:px-8">
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8, ease }}
           className="text-xs font-semibold tracking-[0.4em] text-gold uppercase sm:text-sm"
         >
           {site.taglines[1]}
-        </motion.p>
+        </m.p>
 
         <h1 className="mt-5 font-display leading-[0.9] font-semibold">
-          <motion.span
+          <m.span
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.9, ease }}
             className="block text-2xl font-normal tracking-[0.25em] text-cream/80 uppercase italic sm:text-3xl"
           >
             The Pizza
-          </motion.span>
-          <motion.span
+          </m.span>
+          <m.span
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.52, duration: 1, ease }}
             className="block text-[clamp(3.5rem,12vw,10rem)] tracking-tight"
           >
             Stone Café
-          </motion.span>
+          </m.span>
         </h1>
 
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.75, duration: 0.8, ease }}
           className="mt-6 max-w-xl text-lg text-cream/80 sm:text-xl"
         >
           {site.taglines[0]}
-        </motion.p>
+        </m.p>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.9, duration: 0.8, ease }}
@@ -82,10 +82,10 @@ export function Hero() {
           <span className="flex items-center gap-2 text-sm text-cream/70 sm:ml-4">
             <Clock className="size-4 text-gold" /> Every order in {site.prepTime}
           </span>
-        </motion.div>
+        </m.div>
       </div>
 
-      <motion.a
+      <m.a
         href="#intro"
         aria-label="Scroll to introduction"
         initial={{ opacity: 0 }}
@@ -94,7 +94,7 @@ export function Hero() {
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-cream/60 hover:text-gold sm:block"
       >
         <ChevronDown className="size-6" />
-      </motion.a>
+      </m.a>
     </section>
   )
 }

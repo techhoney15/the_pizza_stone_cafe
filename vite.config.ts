@@ -79,7 +79,6 @@ export default defineConfig(({ mode }) => {
           codeSplitting: {
             groups: [
               { name: "react-vendor", test: /node_modules[\\/](react|react-dom|scheduler|react-router)[\\/]/ },
-              { name: "motion", test: /node_modules[\\/](motion|motion-dom|motion-utils|framer-motion)[\\/]/ },
               { name: "ui-vendor", test: /node_modules[\\/](@base-ui|@floating-ui|tabbable)[\\/]/ },
             ],
           },

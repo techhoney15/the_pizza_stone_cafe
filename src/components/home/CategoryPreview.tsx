@@ -1,5 +1,5 @@
 import { SmartImage } from "@/components/media/SmartImage"
-import { motion } from "motion/react"
+import { m } from "motion/react"
 import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router"
 import { CategoryIcon } from "@/components/food/CategoryIcon"
@@ -39,7 +39,7 @@ export function CategoryPreview() {
 
         <div className="grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 sm:auto-rows-[240px] lg:grid-cols-4">
           {previews.map(({ category, count, from }, i) => (
-            <motion.div
+            <m.div
               key={category.id}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -70,7 +70,7 @@ export function CategoryPreview() {
                   </span>
                 </div>
               </Link>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

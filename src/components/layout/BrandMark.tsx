@@ -1,26 +1,42 @@
 import { Link } from "react-router"
+import { PizzaSlice } from "@/components/decor/Decor"
 import { cn } from "@/lib/utils"
 
-/** Wordmark styled after the printed menu header. */
 interface BrandMarkProps {
   className?: string
   tone?: "dark" | "light"
+  /** Compact = smaller type for the scrolled header. */
+  compact?: boolean
   onClick?: () => void
 }
 
-export function BrandMark({ className, tone = "dark", onClick }: BrandMarkProps) {
+/** Wordmark styled after the printed menu header. */
+export function BrandMark({ className, tone = "dark", compact = false, onClick }: BrandMarkProps) {
   return (
-    <Link to="/" onClick={onClick} aria-label="The Pizza Stone Café — home" className={cn("group flex flex-col leading-none", className)}>
-      <span className={cn("text-[0.6rem] font-semibold tracking-[0.35em] uppercase", tone === "light" ? "text-gold" : "text-basil")}>
-        The Pizza
-      </span>
-      <span
+    <Link
+      to="/"
+      onClick={onClick}
+      aria-label="The Pizza Stone Café — home"
+      className={cn("group flex min-h-11 items-center gap-2.5 rounded-tile leading-none", className)}
+    >
+      <PizzaSlice
         className={cn(
-          "font-display text-xl font-semibold tracking-wide transition-colors sm:text-2xl",
-          tone === "light" ? "text-cream group-hover:text-gold" : "text-oven group-hover:text-tomato-deep",
+          "shrink-0 transition-all duration-300 ease-brand group-hover:-rotate-12",
+          compact ? "size-7" : "size-8",
+          tone === "light" ? "text-gold" : "text-tomato-deep",
         )}
-      >
-        Stone Café
+      />
+      <span className="flex flex-col">
+        <span className={cn("label text-[0.58rem]", tone === "light" ? "text-gold" : "text-basil")}>The Pizza</span>
+        <span
+          className={cn(
+            "font-display font-semibold tracking-tight transition-[font-size,color] duration-300 ease-brand [font-variation-settings:'SOFT'_100]",
+            compact ? "text-xl" : "text-[1.4rem] sm:text-2xl",
+            tone === "light" ? "text-cream group-hover:text-gold" : "text-oven group-hover:text-tomato-deep",
+          )}
+        >
+          Stone Café
+        </span>
       </span>
     </Link>
   )

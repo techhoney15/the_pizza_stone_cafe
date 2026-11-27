@@ -1,101 +1,92 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
+import { m, useMotionValueEvent, useScroll } from "motion/react"
 import { Menu as MenuIcon, Phone } from "lucide-react"
 import { NavLink, useLocation } from "react-router"
 import { BrandMark } from "@/components/layout/BrandMark"
+import { MobileNav } from "@/components/layout/MobileNav"
 import { buttonVariants } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetTrigger } from "@/components/ui/sheet"
 import { site } from "@/data/site"
+import { NAV_LINKS, prefetchMenu } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 
-const links = [
-  { to: "/", label: "Home" },
-  { to: "/menu", label: "Menu" },
-]
-
 export function SiteHeader() {
-  const { pathname } = useLocation()
+  const location = useLocation()
+  const { scrollY } = useScroll()
   const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
-  const overHero = pathname === "/" && !scrolled
+  // Drawer state is tied to the URL it was opened on, so any navigation closes it.
+  const here = location.pathname + location.search
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const drawerOpen = openOn === here
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const next = y > 24
+    if (next !== scrolled) setScrolled(next)
+  })
+
+  const overHero = location.pathname === "/" && !scrolled
+  const linkTone = overHero ? "text-cream/85 can-hover:text-cream" : "text-espresso can-hover:text-tomato-deep"
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-all duration-500",
-        overHero ? "bg-transparent py-5" : "border-b border-border/60 bg-cream/85 py-3 shadow-[0_8px_30px_-20px_rgba(23,20,18,0.4)] backdrop-blur-xl",
+        "fixed inset-x-0 top-0 z-(--z-header) pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow] duration-500 ease-brand",
+        overHero ? "on-dark bg-transparent" : "glass shadow-warm-md",
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <BrandMark tone={overHero ? "light" : "dark"} />
+      <div
+        className={cn(
+          "shell flex items-center justify-between gap-4 transition-[height] duration-500 ease-brand",
+          scrolled ? "h-16" : "h-[4.5rem] md:h-20",
+        )}
+      >
+        <BrandMark tone={overHero ? "light" : "dark"} compact={scrolled} />
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          {links.map((link) => (
+          {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end
+              onPointerEnter={link.to === "/menu" ? prefetchMenu : undefined}
+              onFocus={link.to === "/menu" ? prefetchMenu : undefined}
               className={({ isActive }) =>
                 cn(
-                  "rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                  overHero ? "text-cream/85 hover:text-cream" : "text-espresso hover:text-tomato-deep",
+                  "relative flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition-colors",
+                  linkTone,
                   isActive && (overHero ? "text-gold" : "text-tomato-deep"),
                 )
               }
             >
-              {link.label}
+              {({ isActive }) => (
+                <>
+                  {link.label}
+                  {isActive && (
+                    <m.span layoutId="nav-underline" className="absolute inset-x-4 bottom-2 h-0.5 rounded-full bg-current" aria-hidden />
+                  )}
+                </>
+              )}
             </NavLink>
           ))}
-          <a
-            href={site.phoneHref}
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "ml-3 h-10 rounded-full px-5",
-              overHero && "bg-cream text-oven hover:bg-gold",
-            )}
-          >
-            <Phone /> {site.phone}
+          <a href="#visit" className={cn("flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition-colors", linkTone)}>
+            Visit
+          </a>
+          <a href={site.phoneHref} className={cn(buttonVariants({ variant: overHero ? "light" : "primary", size: "md" }), "shine ml-3")}>
+            <Phone aria-hidden /> Call {site.phone}
           </a>
         </nav>
 
-        <Sheet open={open} onOpenChange={setOpen}>
+        <Sheet open={drawerOpen} onOpenChange={(open) => setOpenOn(open ? here : null)}>
           <SheetTrigger
-            aria-label="Open navigation"
+            aria-label="Open navigation menu"
             className={cn(
-              "flex size-10 items-center justify-center rounded-full border transition-colors md:hidden",
-              overHero ? "border-cream/30 text-cream" : "border-border text-oven",
+              "flex size-11 items-center justify-center rounded-full border transition-[transform,color,border-color] active:scale-95 md:hidden",
+              overHero ? "border-cream/35 text-cream" : "border-espresso/20 text-oven",
             )}
           >
-            <MenuIcon className="size-5" />
+            <MenuIcon className="size-5" aria-hidden />
           </SheetTrigger>
-          <SheetContent side="right" className="w-[82%] bg-cream p-6">
-            <SheetTitle className="sr-only">Navigation</SheetTitle>
-            <BrandMark className="mb-6" onClick={() => setOpen(false)} />
-            <nav aria-label="Mobile" className="flex flex-col gap-1">
-              {links.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  end
-                  onClick={() => setOpen(false)}
-                  className={({ isActive }) =>
-                    cn("rounded-xl px-3 py-3 font-display text-2xl", isActive ? "bg-oven text-cream" : "text-oven hover:bg-secondary")
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              ))}
-            </nav>
-            <a href={site.phoneHref} className={cn(buttonVariants({ size: "lg" }), "mt-auto h-12 rounded-full text-base")}>
-              <Phone /> Call {site.phone}
-            </a>
-          </SheetContent>
+          <MobileNav onNavigate={() => setOpenOn(null)} />
         </Sheet>
       </div>
     </header>

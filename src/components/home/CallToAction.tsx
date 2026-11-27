@@ -1,5 +1,5 @@
 import { SmartImage } from "@/components/media/SmartImage"
-import { motion } from "motion/react"
+import { m } from "motion/react"
 import { ArrowRight, Clock, Phone } from "lucide-react"
 import { Link } from "react-router"
 import { buttonVariants } from "@/components/ui/button"
@@ -13,7 +13,7 @@ export function CallToAction() {
   return (
     <section className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -49,7 +49,7 @@ export function CallToAction() {
 
           <div className="grid grid-cols-2 gap-2 p-2 lg:p-3" aria-hidden>
             {collage.map((key, i) => (
-              <motion.div
+              <m.div
                 key={key}
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -58,10 +58,10 @@ export function CallToAction() {
                 className="aspect-square overflow-hidden rounded-2xl"
               >
                 <SmartImage asset={images[key]} alt="" sizes="(min-width: 1024px) 20vw, 50vw" className="size-full" />
-              </motion.div>
+              </m.div>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

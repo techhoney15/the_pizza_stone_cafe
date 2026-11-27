@@ -1,4 +1,4 @@
-import { motion } from "motion/react"
+import { m } from "motion/react"
 import { LayoutGrid } from "lucide-react"
 import { CategoryIcon } from "@/components/food/CategoryIcon"
 import { categories } from "@/data/categories"
@@ -40,7 +40,7 @@ export function CategoryFilter({ value, onChange, counts }: CategoryFilterProps)
                 )}
               >
                 {active && (
-                  <motion.span
+                  <m.span
                     layoutId="category-pill"
                     className="absolute inset-0 -z-0 rounded-full bg-oven"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
