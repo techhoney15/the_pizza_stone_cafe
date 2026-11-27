@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/media/SmartImage"
 import { motion } from "motion/react"
 import { ArrowRight } from "lucide-react"
 import { Link } from "react-router"
@@ -17,7 +18,7 @@ const pizzaAddOns = addOnsForCategory("pizza")
 /** Editorial price board for pizzas, mirroring the S / M / L columns of the printed menu. */
 export function PizzaBoard({ onSelect }: { onSelect: (item: MenuItem) => void }) {
   return (
-    <section className="grain relative overflow-hidden bg-charcoal py-20 text-cream sm:py-28">
+    <section className="relative overflow-hidden bg-oven py-20 text-cream sm:py-28">
       <div className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full bg-tomato/20 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:gap-16 lg:px-8">
         <div className="flex flex-col">
@@ -28,7 +29,7 @@ export function PizzaBoard({ onSelect }: { onSelect: (item: MenuItem) => void })
               <>
                 {pizzas.length} pizzas.
                 <br />
-                <em className="text-crust">Three sizes.</em>
+                <em className="text-gold">Three sizes.</em>
               </>
             }
             description="Every pizza comes small, medium or large — choose your size and add extra cheese or toppings."
@@ -40,7 +41,7 @@ export function PizzaBoard({ onSelect }: { onSelect: (item: MenuItem) => void })
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="relative mt-10 hidden aspect-square max-w-md overflow-hidden rounded-full border-8 border-cream/5 lg:block"
           >
-            <img src={images["cafe-cheese-pizza"].src} alt="Pizza from The Pizza Stone Café" loading="lazy" className="size-full object-cover" />
+            <SmartImage asset={images["cafe-cheese-pizza"]} alt={images["cafe-cheese-pizza"].alt ?? ""} sizes="448px" className="size-full" />
           </motion.div>
         </div>
 
@@ -49,7 +50,7 @@ export function PizzaBoard({ onSelect }: { onSelect: (item: MenuItem) => void })
             <table className="w-full text-left">
               <caption className="sr-only">Pizza prices by size</caption>
               <thead>
-                <tr className="border-b border-cream/10 text-xs tracking-[0.25em] text-crust uppercase">
+                <tr className="border-b border-cream/10 text-xs tracking-[0.25em] text-gold uppercase">
                   <th scope="col" className="px-4 py-4 font-semibold sm:px-6">Pizza</th>
                   {sizes.map((s) => (
                     <th key={s} scope="col" className="w-14 px-2 py-4 text-right font-semibold sm:w-20 sm:px-4">
@@ -74,14 +75,14 @@ export function PizzaBoard({ onSelect }: { onSelect: (item: MenuItem) => void })
                         }}
                         className="text-left outline-none focus-visible:underline"
                       >
-                        <span className="block font-heading text-lg font-medium transition-colors group-hover:text-crust sm:text-xl">
+                        <span className="block font-display text-lg font-medium transition-colors group-hover:text-gold sm:text-xl">
                           {p.name}
                         </span>
                         <span className="mt-0.5 block text-xs text-cream/50">{p.ingredients?.join(" • ")}</span>
                       </button>
                     </th>
                     {p.prices.map((price) => (
-                      <td key={price.label} className="px-2 py-3.5 text-right font-heading text-lg tabular-nums sm:px-4">
+                      <td key={price.label} className="px-2 py-3.5 text-right font-display text-lg tabular-nums sm:px-4">
                         {formatPrice(price.amount)}
                       </td>
                     ))}
@@ -92,12 +93,12 @@ export function PizzaBoard({ onSelect }: { onSelect: (item: MenuItem) => void })
           </div>
 
           {pizzaAddOns.map((group) => (
-            <div key={group.id} className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-dashed border-crust/40 px-5 py-4 text-sm">
-              <span className="font-semibold tracking-[0.2em] text-crust uppercase">{group.title}</span>
+            <div key={group.id} className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-dashed border-gold/40 px-5 py-4 text-sm">
+              <span className="font-semibold tracking-[0.2em] text-gold uppercase">{group.title}</span>
               {group.items.map((a) => (
                 <span key={a.id} className="text-cream/80">
                   {a.name}{" "}
-                  <span className="font-heading text-cream tabular-nums">{a.prices.map((p) => formatPrice(p.amount)).join(" / ")}</span>
+                  <span className="font-display text-cream tabular-nums">{a.prices.map((p) => formatPrice(p.amount)).join(" / ")}</span>
                 </span>
               ))}
             </div>

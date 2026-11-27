@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/media/SmartImage"
 import { motion } from "motion/react"
 import { ArrowRight, Clock, Phone } from "lucide-react"
 import { Link } from "react-router"
@@ -22,12 +23,12 @@ export function CallToAction() {
           <div className="relative z-10 p-8 sm:p-12 lg:p-16">
             <p className="text-xs font-semibold tracking-[0.35em] text-cream/70 uppercase">Hungry?</p>
             <h2 className="mt-4 text-4xl leading-[1.05] font-semibold sm:text-6xl">
-              Call us. We'll have it ready in <em className="text-charcoal">{site.prepTime}.</em>
+              Call us. We'll have it ready in <em className="text-oven">{site.prepTime}.</em>
             </h2>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a
                 href={site.phoneHref}
-                className={cn(buttonVariants({ size: "lg" }), "h-14 rounded-full bg-charcoal px-7 text-base text-cream hover:bg-charcoal/85")}
+                className={cn(buttonVariants({ size: "lg" }), "h-14 rounded-full bg-oven px-7 text-base text-cream hover:bg-oven/85")}
               >
                 <Phone /> {site.phone}
               </a>
@@ -35,7 +36,7 @@ export function CallToAction() {
                 to="/menu"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "group h-14 rounded-full border-cream/40 bg-transparent px-7 text-base text-cream hover:bg-cream hover:text-tomato",
+                  "group h-14 rounded-full border-cream/40 bg-transparent px-7 text-base text-cream hover:bg-cream hover:text-tomato-deep",
                 )}
               >
                 Explore Menu <ArrowRight className="transition-transform group-hover:translate-x-1" />
@@ -56,7 +57,7 @@ export function CallToAction() {
                 transition={{ delay: 0.15 + i * 0.08, duration: 0.6 }}
                 className="aspect-square overflow-hidden rounded-2xl"
               >
-                <img src={images[key].src} alt="" loading="lazy" className="size-full object-cover transition-transform duration-700 hover:scale-110" />
+                <SmartImage asset={images[key]} alt="" sizes="(min-width: 1024px) 20vw, 50vw" className="size-full" />
               </motion.div>
             ))}
           </div>

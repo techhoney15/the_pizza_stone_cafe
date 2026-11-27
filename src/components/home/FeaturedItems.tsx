@@ -20,7 +20,7 @@ export function FeaturedItems({ onSelect }: { onSelect: (item: MenuItem) => void
           description="A taste of what's cooking — tap any dish for sizes and prices."
           className="mb-10 sm:mb-14"
         >
-          <Link to="/menu" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group h-11 rounded-full border-charcoal/20 px-5")}>
+          <Link to="/menu" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group h-11 rounded-full border-oven/20 px-5")}>
             Full menu <ArrowRight className="transition-transform group-hover:translate-x-1" />
           </Link>
         </SectionHeading>

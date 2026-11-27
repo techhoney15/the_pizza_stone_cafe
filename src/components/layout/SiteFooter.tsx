@@ -6,7 +6,7 @@ import { site } from "@/data/site"
 
 export function SiteFooter() {
   return (
-    <footer className="grain bg-charcoal text-cream">
+    <footer className="bg-oven text-cream">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr] lg:px-8">
         <div>
           <BrandMark tone="light" />
@@ -15,21 +15,21 @@ export function SiteFooter() {
             href={site.mapsUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 flex max-w-xs items-start gap-2 text-sm text-cream/75 transition-colors hover:text-crust"
+            className="mt-6 flex max-w-xs items-start gap-2 text-sm text-cream/75 transition-colors hover:text-gold"
           >
-            <MapPin className="mt-0.5 size-4 shrink-0 text-crust" /> {site.address}
+            <MapPin className="mt-0.5 size-4 shrink-0 text-gold" /> {site.address}
           </a>
           <p className="mt-2 flex items-center gap-2 text-sm text-cream/75">
-            <Clock className="size-4 text-crust" /> {site.hours}
+            <Clock className="size-4 text-gold" /> {site.hours}
           </p>
         </div>
 
         <div>
-          <h2 className="mb-4 text-sm font-semibold tracking-[0.2em] text-crust uppercase">Menu</h2>
+          <h2 className="mb-4 text-sm font-semibold tracking-[0.2em] text-gold uppercase">Menu</h2>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-cream/75">
             {categories.map((c) => (
               <li key={c.id}>
-                <Link to={`/menu?category=${c.id}`} className="transition-colors hover:text-crust">
+                <Link to={`/menu?category=${c.id}`} className="transition-colors hover:text-gold">
                   {c.name}
                 </Link>
               </li>
@@ -38,9 +38,9 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="mb-4 text-sm font-semibold tracking-[0.2em] text-crust uppercase">Order</h2>
-          <a href={site.phoneHref} className="flex items-center gap-2 font-heading text-2xl transition-colors hover:text-crust">
-            <Phone className="size-5 text-crust" /> {site.phone}
+          <h2 className="mb-4 text-sm font-semibold tracking-[0.2em] text-gold uppercase">Order</h2>
+          <a href={site.phoneHref} className="flex items-center gap-2 font-display text-2xl transition-colors hover:text-gold">
+            <Phone className="size-5 text-gold" /> {site.phone}
           </a>
           <p className="mt-3 flex items-center gap-2 text-sm text-cream/60">
             <Clock className="size-4" /> Every order takes {site.prepTime}

@@ -14,7 +14,7 @@ export function PriceList({ prices, size = "sm", className }: PriceListProps) {
 
   if (prices.length === 1 && !hasLabels) {
     return (
-      <span className={cn("font-heading font-semibold text-tomato tabular-nums", size === "lg" ? "text-3xl" : "text-xl", className)}>
+      <span className={cn("font-display font-semibold text-tomato-deep tabular-nums", size === "lg" ? "text-3xl" : "text-xl", className)}>
         {formatPrice(prices[0].amount)}
       </span>
     )
@@ -29,7 +29,7 @@ export function PriceList({ prices, size = "sm", className }: PriceListProps) {
               {p.label}
             </dt>
           )}
-          <dd className={cn("font-heading font-semibold text-tomato tabular-nums", size === "lg" ? "text-2xl" : "text-lg")}>
+          <dd className={cn("font-display font-semibold text-tomato-deep tabular-nums", size === "lg" ? "text-2xl" : "text-lg")}>
             {formatPrice(p.amount)}
           </dd>
         </div>

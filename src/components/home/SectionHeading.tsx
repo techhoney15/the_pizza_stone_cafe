@@ -26,10 +26,10 @@ export function SectionHeading({ eyebrow, title, description, align = "left", to
       )}
     >
       <div className={cn("max-w-2xl", align === "center" && "flex flex-col items-center")}>
-        <p className={cn("text-xs font-semibold tracking-[0.35em] uppercase", tone === "light" ? "text-crust" : "text-olive")}>
+        <p className={cn("text-xs font-semibold tracking-[0.35em] uppercase", tone === "light" ? "text-gold" : "text-basil")}>
           {eyebrow}
         </p>
-        <h2 className={cn("mt-3 text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl", tone === "light" ? "text-cream" : "text-charcoal")}>
+        <h2 className={cn("mt-3 text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl", tone === "light" ? "text-cream" : "text-oven")}>
           {title}
         </h2>
         {description && (

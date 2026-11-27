@@ -11,13 +11,13 @@ interface BrandMarkProps {
 export function BrandMark({ className, tone = "dark", onClick }: BrandMarkProps) {
   return (
     <Link to="/" onClick={onClick} aria-label="The Pizza Stone Café — home" className={cn("group flex flex-col leading-none", className)}>
-      <span className={cn("text-[0.6rem] font-semibold tracking-[0.35em] uppercase", tone === "light" ? "text-crust" : "text-olive")}>
+      <span className={cn("text-[0.6rem] font-semibold tracking-[0.35em] uppercase", tone === "light" ? "text-gold" : "text-basil")}>
         The Pizza
       </span>
       <span
         className={cn(
-          "font-heading text-xl font-semibold tracking-wide transition-colors sm:text-2xl",
-          tone === "light" ? "text-cream group-hover:text-crust" : "text-charcoal group-hover:text-tomato",
+          "font-display text-xl font-semibold tracking-wide transition-colors sm:text-2xl",
+          tone === "light" ? "text-cream group-hover:text-gold" : "text-oven group-hover:text-tomato-deep",
         )}
       >
         Stone Café

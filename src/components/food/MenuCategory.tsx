@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/media/SmartImage"
 import { motion } from "motion/react"
 import { AddOnPanel } from "@/components/food/AddOnPanel"
 import { CategoryIcon } from "@/components/food/CategoryIcon"
@@ -27,17 +28,12 @@ export function MenuCategory({ category, items, onSelect, showAddOns = true }: M
       transition={{ duration: 0.3 }}
       className="scroll-mt-40"
     >
-      <header className="relative mb-6 overflow-hidden rounded-3xl bg-charcoal text-cream sm:mb-8">
-        <img
-          src={images[category.image].src}
-          alt=""
-          loading="lazy"
-          className="absolute inset-0 size-full object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/85 to-charcoal/20" />
+      <header className="relative mb-6 overflow-hidden rounded-3xl bg-oven text-cream sm:mb-8">
+        <SmartImage asset={images[category.image]} alt="" sizes="100vw" className="absolute inset-0 opacity-40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-oven via-oven/85 to-oven/20" />
         <div className="relative flex flex-wrap items-end justify-between gap-4 px-6 py-7 sm:px-9 sm:py-9">
           <div className="flex items-center gap-4">
-            <span className="flex size-12 items-center justify-center rounded-full border border-crust/50 bg-crust/15 text-crust">
+            <span className="flex size-12 items-center justify-center rounded-full border border-gold/50 bg-gold/15 text-gold">
               <CategoryIcon name={category.icon} className="size-6" />
             </span>
             <div>
@@ -45,7 +41,7 @@ export function MenuCategory({ category, items, onSelect, showAddOns = true }: M
                 {category.name}
               </h2>
               {category.subtitle && (
-                <p className="mt-0.5 text-sm tracking-[0.2em] text-crust uppercase">({category.subtitle})</p>
+                <p className="mt-0.5 text-sm tracking-[0.2em] text-gold uppercase">({category.subtitle})</p>
               )}
             </div>
           </div>
@@ -53,7 +49,7 @@ export function MenuCategory({ category, items, onSelect, showAddOns = true }: M
             <p>
               {items.length} {items.length === 1 ? "item" : "items"}
             </p>
-            {category.priceLabels && <p className="text-crust">Prices: {category.priceLabels.join(" / ")}</p>}
+            {category.priceLabels && <p className="text-gold">Prices: {category.priceLabels.join(" / ")}</p>}
           </div>
         </div>
       </header>

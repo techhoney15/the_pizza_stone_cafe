@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/media/SmartImage"
 import { motion } from "motion/react"
 import { ArrowRight, ChevronDown, Clock, Phone } from "lucide-react"
 import { Link } from "react-router"
@@ -10,30 +11,22 @@ const ease = [0.22, 1, 0.36, 1] as const
 
 export function Hero() {
   return (
-    <section className="grain relative flex min-h-dvh items-end overflow-hidden bg-charcoal text-cream">
-      <motion.img
-        src={images["cafe-hero"].src}
-        alt="Paneer pizza from The Pizza Stone Café"
-        initial={{ scale: 1.12 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 2.4, ease }}
-        fetchPriority="high"
-        className="absolute inset-0 size-full object-cover"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-charcoal/30" />
-      <div className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/20 to-transparent" />
+    <section className="relative flex min-h-dvh items-end overflow-hidden bg-oven text-cream">
+      <SmartImage asset={images["cafe-hero"]} alt={images["cafe-hero"].alt ?? ""} sizes="100vw" priority className="absolute inset-0" />
+      <div className="absolute inset-0 bg-gradient-to-t from-oven via-oven/55 to-oven/30" />
+      <div className="absolute inset-0 bg-gradient-to-r from-oven/80 via-oven/20 to-transparent" />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 pt-32 pb-20 sm:px-6 sm:pb-24 lg:px-8">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8, ease }}
-          className="text-xs font-semibold tracking-[0.4em] text-crust uppercase sm:text-sm"
+          className="text-xs font-semibold tracking-[0.4em] text-gold uppercase sm:text-sm"
         >
           {site.taglines[1]}
         </motion.p>
 
-        <h1 className="mt-5 font-heading leading-[0.9] font-semibold">
+        <h1 className="mt-5 font-display leading-[0.9] font-semibold">
           <motion.span
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -81,13 +74,13 @@ export function Hero() {
             href={site.phoneHref}
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "h-14 rounded-full border-cream/30 bg-cream/5 px-7 text-base text-cream backdrop-blur hover:bg-cream hover:text-charcoal",
+              "h-14 rounded-full border-cream/30 bg-cream/5 px-7 text-base text-cream backdrop-blur hover:bg-cream hover:text-oven",
             )}
           >
             <Phone /> {site.phone}
           </a>
           <span className="flex items-center gap-2 text-sm text-cream/70 sm:ml-4">
-            <Clock className="size-4 text-crust" /> Every order in {site.prepTime}
+            <Clock className="size-4 text-gold" /> Every order in {site.prepTime}
           </span>
         </motion.div>
       </div>
@@ -98,7 +91,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, y: [0, 8, 0] }}
         transition={{ opacity: { delay: 1.4 }, y: { repeat: Infinity, duration: 2.2, ease: "easeInOut" } }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-cream/60 hover:text-crust sm:block"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-cream/60 hover:text-gold sm:block"
       >
         <ChevronDown className="size-6" />
       </motion.a>

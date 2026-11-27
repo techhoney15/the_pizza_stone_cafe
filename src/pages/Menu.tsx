@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/media/SmartImage"
 import { useDeferredValue, useMemo, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { Clock, Phone, SearchX } from "lucide-react"
@@ -53,18 +54,14 @@ export default function Menu() {
 
   return (
     <>
-      <section className="grain relative overflow-hidden bg-charcoal pt-32 pb-14 text-cream sm:pt-40 sm:pb-20">
-        <img
-          src={images["cafe-paneer-pizza"].src}
-          alt=""
-          className="absolute inset-0 size-full object-cover opacity-25"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/70 to-charcoal" />
+      <section className="relative overflow-hidden bg-oven pt-32 pb-14 text-cream sm:pt-40 sm:pb-20">
+        <SmartImage asset={images["cafe-paneer-pizza"]} alt="" sizes="100vw" className="absolute inset-0 opacity-25" />
+        <div className="absolute inset-0 bg-gradient-to-b from-oven/60 via-oven/70 to-oven" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-xs font-semibold tracking-[0.35em] text-crust uppercase"
+            className="text-xs font-semibold tracking-[0.35em] text-gold uppercase"
           >
             {site.taglines[1]}
           </motion.p>
@@ -86,10 +83,10 @@ export default function Menu() {
               {menuItems.length} items · {categories.length} categories
             </span>
             <span className="flex items-center gap-2">
-              <Clock className="size-4 text-crust" /> Every order takes {site.prepTime}
+              <Clock className="size-4 text-gold" /> Every order takes {site.prepTime}
             </span>
-            <a href={site.phoneHref} className="flex items-center gap-2 hover:text-crust">
-              <Phone className="size-4 text-crust" /> {site.phone}
+            <a href={site.phoneHref} className="flex items-center gap-2 hover:text-gold">
+              <Phone className="size-4 text-gold" /> {site.phone}
             </a>
           </motion.div>
         </div>
@@ -157,7 +154,7 @@ function SearchResults({ query, scope, results, onSelect, onClear }: SearchResul
   if (results.length === 0) {
     return (
       <div className="flex flex-col items-center rounded-3xl border border-dashed border-border bg-card px-6 py-16 text-center">
-        <SearchX className="size-10 text-crust" />
+        <SearchX className="size-10 text-gold" />
         <h2 className="mt-4 text-2xl font-semibold">No matches for “{query.trim()}”</h2>
         <p className="mt-2 max-w-sm text-muted-foreground">
           {scope ? `Nothing in ${scope} matches that. ` : ""}Try a different name or topping.
@@ -172,7 +169,7 @@ function SearchResults({ query, scope, results, onSelect, onClear }: SearchResul
   return (
     <div>
       <p className="mb-6 text-muted-foreground" aria-live="polite">
-        <span className="font-semibold text-charcoal">{results.length}</span> {results.length === 1 ? "result" : "results"} for “
+        <span className="font-semibold text-oven">{results.length}</span> {results.length === 1 ? "result" : "results"} for “
         {query.trim()}”{scope && ` in ${scope}`}
       </p>
       <MenuGrid items={results} onSelect={onSelect} showCategory />

@@ -35,22 +35,22 @@ export function CategoryFilter({ value, onChange, counts }: CategoryFilterProps)
                 className={cn(
                   "relative flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/60",
                   active
-                    ? "border-charcoal text-cream"
-                    : "border-border bg-card text-ink hover:border-crust hover:text-charcoal",
+                    ? "border-oven text-cream"
+                    : "border-border bg-card text-espresso hover:border-gold hover:text-oven",
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId="category-pill"
-                    className="absolute inset-0 -z-0 rounded-full bg-charcoal"
+                    className="absolute inset-0 -z-0 rounded-full bg-oven"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-2">
                   {"icon" in opt ? (
-                    <CategoryIcon name={opt.icon} className={cn("size-4", active ? "text-crust" : "text-olive")} />
+                    <CategoryIcon name={opt.icon} className={cn("size-4", active ? "text-gold" : "text-basil")} />
                   ) : (
-                    <LayoutGrid className={cn("size-4", active ? "text-crust" : "text-olive")} />
+                    <LayoutGrid className={cn("size-4", active ? "text-gold" : "text-basil")} />
                   )}
                   {opt.name}
                   {count !== undefined && (

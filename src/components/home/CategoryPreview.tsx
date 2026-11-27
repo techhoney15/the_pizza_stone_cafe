@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/media/SmartImage"
 import { motion } from "motion/react"
 import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router"
@@ -48,18 +49,13 @@ export function CategoryPreview() {
             >
               <Link
                 to={`/menu?category=${category.id}`}
-                className="group relative flex size-full overflow-hidden rounded-3xl bg-charcoal text-cream outline-none focus-visible:ring-3 focus-visible:ring-ring"
+                className="group relative flex size-full overflow-hidden rounded-3xl bg-oven text-cream outline-none focus-visible:ring-3 focus-visible:ring-ring"
               >
-                <img
-                  src={images[category.image].src}
-                  alt=""
-                  loading="lazy"
-                  className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent transition-opacity duration-500 group-hover:from-charcoal" />
+                <SmartImage asset={images[category.image]} alt="" sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0" imgClassName="transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
+                <div className="absolute inset-0 bg-gradient-to-t from-oven/90 via-oven/30 to-transparent transition-opacity duration-500 group-hover:from-oven" />
                 <div className="relative mt-auto flex w-full items-end justify-between gap-3 p-5 sm:p-6">
                   <div>
-                    <span className="mb-3 flex size-10 items-center justify-center rounded-full bg-cream/15 text-crust backdrop-blur">
+                    <span className="mb-3 flex size-10 items-center justify-center rounded-full bg-cream/15 text-gold backdrop-blur">
                       <CategoryIcon name={category.icon} className="size-5" />
                     </span>
                     <h3 className={cn("font-semibold", category.id === "pizza" ? "text-4xl sm:text-5xl" : "text-2xl")}>
@@ -69,7 +65,7 @@ export function CategoryPreview() {
                       {count} items · from {formatPrice(from)}
                     </p>
                   </div>
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-cream text-charcoal transition-all duration-500 group-hover:rotate-45 group-hover:bg-crust">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-cream text-oven transition-all duration-500 group-hover:rotate-45 group-hover:bg-gold">
                     <ArrowUpRight className="size-5" />
                   </span>
                 </div>

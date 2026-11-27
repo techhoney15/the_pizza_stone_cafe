@@ -44,8 +44,8 @@ export function SiteHeader() {
               className={({ isActive }) =>
                 cn(
                   "rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                  overHero ? "text-cream/85 hover:text-cream" : "text-ink hover:text-tomato",
-                  isActive && (overHero ? "text-crust" : "text-tomato"),
+                  overHero ? "text-cream/85 hover:text-cream" : "text-espresso hover:text-tomato-deep",
+                  isActive && (overHero ? "text-gold" : "text-tomato-deep"),
                 )
               }
             >
@@ -57,7 +57,7 @@ export function SiteHeader() {
             className={cn(
               buttonVariants({ size: "lg" }),
               "ml-3 h-10 rounded-full px-5",
-              overHero && "bg-cream text-charcoal hover:bg-crust",
+              overHero && "bg-cream text-oven hover:bg-gold",
             )}
           >
             <Phone /> {site.phone}
@@ -69,7 +69,7 @@ export function SiteHeader() {
             aria-label="Open navigation"
             className={cn(
               "flex size-10 items-center justify-center rounded-full border transition-colors md:hidden",
-              overHero ? "border-cream/30 text-cream" : "border-border text-charcoal",
+              overHero ? "border-cream/30 text-cream" : "border-border text-oven",
             )}
           >
             <MenuIcon className="size-5" />
@@ -85,7 +85,7 @@ export function SiteHeader() {
                   end
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
-                    cn("rounded-xl px-3 py-3 font-heading text-2xl", isActive ? "bg-charcoal text-cream" : "text-charcoal hover:bg-secondary")
+                    cn("rounded-xl px-3 py-3 font-display text-2xl", isActive ? "bg-oven text-cream" : "text-oven hover:bg-secondary")
                   }
                 >
                   {link.label}
