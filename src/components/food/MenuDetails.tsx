@@ -171,7 +171,7 @@ function DetailsSheet({ item, onClose }: { item: MenuItem; onClose: () => void }
             <p className="label mb-3 text-espresso-soft">{multi ? "Choose a size" : "Price"}</p>
             {multi ? (
               <>
-                <SizeSelector prices={item.prices} value={sizeIndex} onChange={setSizeIndex} layoutId={`size-${item.id}`} />
+                <SizeSelector options={item.prices} value={sizeIndex} onChange={setSizeIndex} layoutId={`size-${item.id}`} />
                 <p className="mt-4 flex items-baseline gap-2" aria-live="polite">
                   <span className="label text-espresso-soft" aria-hidden>
                     {selected.label ? sizeName(selected.label) : ""}

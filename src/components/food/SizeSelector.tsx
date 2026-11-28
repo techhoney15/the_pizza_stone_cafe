@@ -3,10 +3,15 @@ import { m } from "motion/react"
 import { formatPrice, sizeName, spokenPrice } from "@/lib/menu"
 import { SPRING } from "@/lib/motion"
 import { cn } from "@/lib/utils"
-import type { Price } from "@/types/menu.types"
+
+/** A size option; `amount` is shown (and announced) when the option is a real price. */
+export interface SizeOption {
+  label?: string
+  amount?: number
+}
 
 interface SizeSelectorProps {
-  prices: Price[]
+  options: SizeOption[]
   value: number
   onChange: (index: number) => void
   /** Unique per instance so the sliding pill never jumps between selectors. */
@@ -19,7 +24,7 @@ interface SizeSelectorProps {
  * Segmented size control (S / M / L, Regular / With Ice Cream) with a sliding pill.
  * A real radio group: arrow keys move between options.
  */
-export function SizeSelector({ prices, value, onChange, layoutId, tone = "light", className }: SizeSelectorProps) {
+export function SizeSelector({ options, value, onChange, layoutId, tone = "light", className }: SizeSelectorProps) {
   const name = useId()
   return (
     <div
@@ -31,7 +36,7 @@ export function SizeSelector({ prices, value, onChange, layoutId, tone = "light"
         className,
       )}
     >
-      {prices.map((p, i) => {
+      {options.map((p, i) => {
         const checked = i === value
         return (
           <label
@@ -47,7 +52,7 @@ export function SizeSelector({ prices, value, onChange, layoutId, tone = "light"
               className="sr-only"
               checked={checked}
               onChange={() => onChange(i)}
-              aria-label={spokenPrice(p)}
+              aria-label={p.amount === undefined ? sizeName(p.label ?? `Option ${i + 1}`) : spokenPrice({ label: p.label, amount: p.amount })}
             />
             {checked && (
               <m.span
@@ -60,9 +65,11 @@ export function SizeSelector({ prices, value, onChange, layoutId, tone = "light"
             <span className="relative" aria-hidden>
               {p.label ? sizeName(p.label) : `Option ${i + 1}`}
             </span>
-            <span className="price relative font-display opacity-80" aria-hidden>
-              {formatPrice(p.amount)}
-            </span>
+            {p.amount !== undefined && (
+              <span className="price relative font-display opacity-80" aria-hidden>
+                {formatPrice(p.amount)}
+              </span>
+            )}
           </label>
         )
       })}

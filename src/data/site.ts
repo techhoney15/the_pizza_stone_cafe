@@ -18,9 +18,9 @@ export const site = {
     country: "IN",
   },
   geo: { latitude: 31.0396266, longitude: 76.7024749 },
-  hours: "Open daily · 11 AM – 10 PM",
+  hours: "Open daily · 10 AM – 10 PM",
   /** Same hours every day, 24h clock, in the café's timezone. */
-  openingHours: { opens: "11:00", closes: "22:00", timeZone: "Asia/Kolkata" },
+  openingHours: { opens: "10:00", closes: "22:00", timeZone: "Asia/Kolkata" },
   mapsUrl: "https://www.google.com/maps/place/The+Pizza+Stone+Cafe/@31.0396266,76.7024749,17z",
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=31.0396266,76.7024749",
 } as const

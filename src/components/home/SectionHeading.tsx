@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
-import { m } from "motion/react"
+import { Reveal } from "@/components/motion/Reveal"
+import { Squiggle } from "@/components/decor/Decor"
 import { cn } from "@/lib/utils"
 
 interface SectionHeadingProps {
@@ -8,35 +9,34 @@ interface SectionHeadingProps {
   description?: ReactNode
   align?: "left" | "center"
   tone?: "dark" | "light"
+  /** Heading id, so the parent section can use aria-labelledby. */
+  id?: string
   className?: string
   children?: ReactNode
 }
 
-export function SectionHeading({ eyebrow, title, description, align = "left", tone = "dark", className, children }: SectionHeadingProps) {
+/** Eyebrow label + editorial H2 (mixed roman/italic) + optional description and action. */
+export function SectionHeading({ eyebrow, title, description, align = "left", tone = "dark", id, className, children }: SectionHeadingProps) {
+  const light = tone === "light"
   return (
-    <m.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    <Reveal
       className={cn(
-        "flex flex-col gap-4",
+        "flex flex-col gap-5",
         align === "center" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between",
         className,
       )}
     >
       <div className={cn("max-w-2xl", align === "center" && "flex flex-col items-center")}>
-        <p className={cn("text-xs font-semibold tracking-[0.35em] uppercase", tone === "light" ? "text-gold" : "text-basil")}>
+        <p className={cn("label flex items-center gap-3", light ? "text-gold" : "text-basil")}>
+          <Squiggle className={cn("h-2.5 w-10", light ? "text-gold/70" : "text-tomato")} />
           {eyebrow}
         </p>
-        <h2 className={cn("mt-3 text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl", tone === "light" ? "text-cream" : "text-oven")}>
+        <h2 id={id} className={cn("mt-4 text-h2 font-semibold [font-variation-settings:'SOFT'_50]", light ? "text-cream" : "text-oven")}>
           {title}
         </h2>
-        {description && (
-          <p className={cn("mt-4 text-lg", tone === "light" ? "text-cream/70" : "text-muted-foreground")}>{description}</p>
-        )}
+        {description && <p className={cn("measure mt-4 text-lg", light ? "text-cream/75" : "text-espresso-soft")}>{description}</p>}
       </div>
       {children}
-    </m.div>
+    </Reveal>
   )
 }

@@ -1,114 +1,117 @@
-import { SmartImage } from "@/components/media/SmartImage"
-import { m } from "motion/react"
+import { useState } from "react"
 import { ArrowRight } from "lucide-react"
 import { Link } from "react-router"
+import { RotatingBadge } from "@/components/decor/Decor"
+import { SizeSelector } from "@/components/food/SizeSelector"
 import { SectionHeading } from "@/components/home/SectionHeading"
+import { SmartImage } from "@/components/media/SmartImage"
+import { CountUp } from "@/components/motion/CountUp"
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal"
 import { buttonVariants } from "@/components/ui/button"
 import { categoryById } from "@/data/categories"
 import { images } from "@/data/images"
 import { addOnsForCategory, itemsByCategory } from "@/data/menu"
-import { formatPrice } from "@/lib/menu"
+import { site } from "@/data/site"
+import { formatPrice, sizeName, spokenPrice } from "@/lib/menu"
+import { prefetchMenu } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 import type { MenuItem } from "@/types/menu.types"
 
 const pizzas = itemsByCategory("pizza")
-const sizes = categoryById.pizza.priceLabels ?? []
+const sizeLabels = categoryById.pizza.priceLabels ?? []
 const pizzaAddOns = addOnsForCategory("pizza")
+// Toggle options are the size columns printed on the menu; each row shows its own price.
+const sizeOptions = sizeLabels.map((label) => ({ label }))
 
-/** Editorial price board for pizzas, mirroring the S / M / L columns of the printed menu. */
+/** Chalkboard price board for pizzas, with an S / M / L toggle and count-up prices. */
 export function PizzaBoard({ onSelect }: { onSelect: (item: MenuItem) => void }) {
+  const [sizeIndex, setSizeIndex] = useState(0)
+  const label = sizeLabels[sizeIndex]
+
   return (
-    <section className="relative overflow-hidden bg-oven py-20 text-cream sm:py-28">
-      <div className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full bg-tomato/20 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:gap-16 lg:px-8">
+    <section aria-labelledby="board-heading" className="on-dark section-y chalkboard relative overflow-hidden text-cream">
+      <div className="pointer-events-none absolute -top-40 -right-40 size-[32rem] rounded-full bg-tomato/20 blur-3xl [:root[data-lite]_&]:hidden" />
+
+      <div className="shell relative grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <div className="flex flex-col">
           <SectionHeading
+            id="board-heading"
             tone="light"
             eyebrow="The pizza board"
             title={
               <>
                 {pizzas.length} pizzas.
                 <br />
-                <em className="text-gold">Three sizes.</em>
+                <em className="font-medium text-gold">{sizeLabels.length} sizes.</em>
               </>
             }
-            description="Every pizza comes small, medium or large — choose your size and add extra cheese or toppings."
+            description="Every pizza comes small, medium or large — pick a size to compare, then tap a pizza for the details."
           />
-          <m.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mt-10 hidden aspect-square max-w-md overflow-hidden rounded-full border-8 border-cream/5 lg:block"
-          >
-            <SmartImage asset={images["cafe-cheese-pizza"]} alt={images["cafe-cheese-pizza"].alt ?? ""} sizes="448px" className="size-full" />
-          </m.div>
+          <Reveal delay={0.15} className="relative mt-12 hidden max-w-md self-start lg:block">
+            <SmartImage
+              asset={images["cafe-cheese-pizza"]}
+              alt={images["cafe-cheese-pizza"].alt ?? ""}
+              sizes="28rem"
+              className="aspect-square rounded-full border-8 border-cream/5 shadow-warm-xl"
+            />
+            <RotatingBadge text={`${site.taglines[1]} · `} className="absolute -right-6 -bottom-4 rounded-full bg-oven/80 p-1 text-gold" />
+          </Reveal>
         </div>
 
         <div>
-          <div className="overflow-hidden rounded-3xl border border-cream/10 bg-cream/[0.03] backdrop-blur">
-            <table className="w-full text-left">
-              <caption className="sr-only">Pizza prices by size</caption>
-              <thead>
-                <tr className="border-b border-cream/10 text-xs tracking-[0.25em] text-gold uppercase">
-                  <th scope="col" className="px-4 py-4 font-semibold sm:px-6">Pizza</th>
-                  {sizes.map((s) => (
-                    <th key={s} scope="col" className="w-14 px-2 py-4 text-right font-semibold sm:w-20 sm:px-4">
-                      {s}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {pizzas.map((p) => (
-                  <tr
-                    key={p.id}
-                    onClick={() => onSelect(p)}
-                    className="group cursor-pointer border-b border-cream/5 transition-colors last:border-0 hover:bg-cream/[0.06]"
-                  >
-                    <th scope="row" className="px-4 py-3.5 font-normal sm:px-6">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          onSelect(p)
-                        }}
-                        className="text-left outline-none focus-visible:underline"
-                      >
-                        <span className="block font-display text-lg font-medium transition-colors group-hover:text-gold sm:text-xl">
-                          {p.name}
-                        </span>
-                        <span className="mt-0.5 block text-xs text-cream/50">{p.ingredients?.join(" • ")}</span>
-                      </button>
-                    </th>
-                    {p.prices.map((price) => (
-                      <td key={price.label} className="px-2 py-3.5 text-right font-display text-lg tabular-nums sm:px-4">
-                        {formatPrice(price.amount)}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="font-hand text-3xl text-gold">pick a size →</p>
+            <SizeSelector options={sizeOptions} value={sizeIndex} onChange={setSizeIndex} layoutId="board-size" tone="dark" />
           </div>
 
+          <RevealGroup as="ul" stagger={0.05} className="mt-6 rounded-panel border border-cream/10 bg-cream/[0.03] px-5 sm:px-8">
+            {pizzas.map((p) => {
+              const price = p.prices.find((x) => x.label === label) ?? p.prices[0]
+              return (
+                <RevealItem as="li" key={p.id} className="border-b border-dashed border-cream/15 last:border-0">
+                  <button
+                    type="button"
+                    onClick={() => onSelect(p)}
+                    className="group flex w-full items-center gap-4 py-4 text-left outline-none focus-visible:shadow-[var(--focus-ring)] active:opacity-80"
+                    aria-label={`${p.name}, ${spokenPrice(price)}. View details`}
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline gap-3">
+                        <span className="font-display text-lg font-medium transition-colors group-can-hover:text-gold sm:text-xl">{p.name}</span>
+                        <span className="leader hidden text-cream sm:block" aria-hidden />
+                      </span>
+                      <span className="mt-0.5 block text-xs text-cream/60">{p.ingredients?.join(" • ")}</span>
+                    </span>
+                    <span className="flex shrink-0 flex-col items-end" aria-hidden>
+                      <span className="label text-[0.6rem] text-cream/50">{sizeName(price.label ?? "")}</span>
+                      <CountUp value={price.amount} format={formatPrice} className="price font-display text-2xl font-semibold text-gold" />
+                    </span>
+                  </button>
+                </RevealItem>
+              )
+            })}
+          </RevealGroup>
+
           {pizzaAddOns.map((group) => (
-            <div key={group.id} className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-dashed border-gold/40 px-5 py-4 text-sm">
-              <span className="font-semibold tracking-[0.2em] text-gold uppercase">{group.title}</span>
-              {group.items.map((a) => (
-                <span key={a.id} className="text-cream/80">
-                  {a.name}{" "}
-                  <span className="font-display text-cream tabular-nums">{a.prices.map((p) => formatPrice(p.amount)).join(" / ")}</span>
-                </span>
-              ))}
+            <div key={group.id} className="mt-5 rounded-card border border-dashed border-gold/40 px-5 py-4 text-sm">
+              <p className="label text-gold">{group.title}</p>
+              <ul className="mt-2 flex flex-wrap gap-x-8 gap-y-2 text-cream/85">
+                {group.items.map((a) => (
+                  <li key={a.id}>
+                    {a.name}{" "}
+                    <span className="price font-display text-cream" aria-hidden>
+                      {a.prices.map((x) => `${x.label ? `${x.label} ` : ""}${formatPrice(x.amount)}`).join(" · ")}
+                    </span>
+                    <span className="sr-only">{a.prices.map((x) => spokenPrice(x)).join("; ")}</span>
+                  </li>
+                ))}
+              </ul>
+              {group.clarification && <p className="mt-2 text-xs text-cream/60">{group.clarification}</p>}
             </div>
           ))}
 
-          <Link
-            to="/menu?category=pizza"
-            className={cn(buttonVariants({ size: "lg" }), "group mt-8 h-12 rounded-full px-6 text-base")}
-          >
-            See pizzas <ArrowRight className="transition-transform group-hover:translate-x-1" />
+          <Link to="/menu?category=pizza" onPointerEnter={prefetchMenu} className={cn(buttonVariants({ variant: "light", size: "lg" }), "shine mt-8")}>
+            See all pizzas <ArrowRight aria-hidden />
           </Link>
         </div>
       </div>

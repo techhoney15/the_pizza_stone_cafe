@@ -54,7 +54,9 @@ export function ScallopEdge({ className, flip = false }: DecorProps & { flip?: b
   )
 }
 
-/** Circular text badge that rotates slowly (static for reduced motion). */
+const CIRCUMFERENCE = Math.round(2 * Math.PI * 46) - 2
+
+/** Circular text badge that rotates slowly (static for reduced motion). Text is fitted to the circle. */
 export function RotatingBadge({ className, text = "Wood-fired · Made fresh · Pizza Stone Café · " }: DecorProps & { text?: string }) {
   const id = useId()
   return (
@@ -63,8 +65,10 @@ export function RotatingBadge({ className, text = "Wood-fired · Made fresh · P
         <defs>
           <path id={id} d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" />
         </defs>
-        <text className="fill-current font-sans text-[10.5px] font-semibold tracking-[0.22em] uppercase">
-          <textPath href={`#${id}`}>{text}</textPath>
+        <text className="fill-current font-sans text-[10px] font-semibold uppercase">
+          <textPath href={`#${id}`} textLength={CIRCUMFERENCE} lengthAdjust="spacingAndGlyphs">
+            {text}
+          </textPath>
         </text>
       </svg>
       <PizzaSlice className="absolute inset-0 m-auto size-10 text-gold" />
