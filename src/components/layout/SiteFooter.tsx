@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react"
+import { ArrowUpRight, Clock, MapPin, Phone, UserRound } from "lucide-react"
 import { Link } from "react-router"
 import { BasilLeaf, Squiggle, WaveEdge } from "@/components/decor/Decor"
 import { OpenStatus } from "@/components/layout/OpenStatus"
@@ -35,6 +35,12 @@ export function SiteFooter() {
                 <Clock className="size-4 shrink-0 text-gold" aria-hidden />
                 {site.hours}
               </p>
+              <p className="flex items-center gap-2">
+                <UserRound className="size-4 shrink-0 text-gold" aria-hidden />
+                <span>
+                  Owner: <span className="font-semibold text-cream">{site.owner}</span>
+                </span>
+              </p>
               <a
                 href={site.directionsUrl}
                 target="_blank"
@@ -54,7 +60,7 @@ export function SiteFooter() {
             <ul className="mt-4 grid grid-cols-2 gap-x-6 text-sm text-cream/80">
               {categories.map((c) => (
                 <li key={c.id}>
-                  <Link to={`/menu?category=${c.id}`} className="link-underline inline-flex min-h-10 items-center hover:text-cream">
+                  <Link to={`/menu?category=${c.id}`} className="link-underline inline-flex min-h-11 items-center hover:text-cream">
                     {c.name}
                   </Link>
                 </li>

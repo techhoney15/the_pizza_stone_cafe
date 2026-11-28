@@ -85,7 +85,7 @@ export default function Menu() {
             <span className="flex items-center gap-2">
               <Clock className="size-4 text-gold" /> Every order takes {site.prepTime}
             </span>
-            <a href={site.phoneHref} className="flex items-center gap-2 hover:text-gold">
+            <a href={site.phoneHref} className="-my-3 flex min-h-11 items-center gap-2 hover:text-gold">
               <Phone className="size-4 text-gold" /> {site.phone}
             </a>
           </m.div>
@@ -94,7 +94,7 @@ export default function Menu() {
 
       <div
         ref={toolbarRef}
-        className="sticky top-[64px] z-30 border-b border-border/70 bg-cream/90 backdrop-blur-xl sm:top-[68px]"
+        className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-30 border-b border-border/70 bg-cream/90 backdrop-blur-xl"
       >
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:gap-5 lg:px-8">
           <MenuSearch value={query} onChange={setQuery} className="lg:w-80 lg:shrink-0" />

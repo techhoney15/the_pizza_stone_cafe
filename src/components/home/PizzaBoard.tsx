@@ -47,14 +47,17 @@ export function PizzaBoard({ onSelect }: { onSelect: (item: MenuItem) => void })
             }
             description="Every pizza comes small, medium or large — pick a size to compare, then tap a pizza for the details."
           />
-          <Reveal delay={0.15} className="relative mt-12 hidden max-w-md self-start lg:block">
+          <Reveal delay={0.15} className="relative mx-auto mt-10 w-64 self-start sm:w-80 lg:mx-0 lg:mt-12 lg:w-full lg:max-w-md">
             <SmartImage
-              asset={images["cafe-cheese-pizza"]}
-              alt={images["cafe-cheese-pizza"].alt ?? ""}
-              sizes="28rem"
+              asset={images["cafe-paneer-pizza"]}
+              alt={images["cafe-paneer-pizza"].alt ?? ""}
+              sizes="(min-width: 1024px) 28rem, (min-width: 640px) 20rem, 16rem"
               className="aspect-square rounded-full border-8 border-cream/5 shadow-warm-xl"
             />
-            <RotatingBadge text={`${site.taglines[1]} · `} className="absolute -right-6 -bottom-4 rounded-full bg-oven/80 p-1 text-gold" />
+            <RotatingBadge
+              text={`${site.taglines[1]} · `}
+              className="absolute -right-4 -bottom-4 size-24 rounded-full bg-oven/80 p-1 text-gold sm:-right-6 sm:size-32"
+            />
           </Reveal>
         </div>
 

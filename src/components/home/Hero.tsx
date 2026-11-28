@@ -2,6 +2,7 @@ import { m, useScroll, useTransform } from "motion/react"
 import { ArrowRight, ChevronDown, Phone } from "lucide-react"
 import { Link } from "react-router"
 import { BasilLeaf, ChiliDoodle, HandArrow, PizzaSlice, RotatingBadge } from "@/components/decor/Decor"
+import { HeroMenuPicker } from "@/components/home/HeroMenuPicker"
 import { OpenStatus } from "@/components/layout/OpenStatus"
 import { SmartImage } from "@/components/media/SmartImage"
 import { Magnetic } from "@/components/motion/Magnetic"
@@ -92,7 +93,9 @@ export function Hero() {
           </m.p>
         </div>
 
-        <m.div {...fade(1.05)} className="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center short:mt-5">
+        <HeroMenuPicker delay={1.05} />
+
+        <m.div {...fade(1.4)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center short:mt-4">
           <Magnetic>
             <Link
               to="/menu"

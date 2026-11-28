@@ -12,7 +12,7 @@ interface MenuGridProps {
 
 export function MenuGrid({ items, onSelect, showCategory, className }: MenuGridProps) {
   return (
-    <div className={cn("grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4", className)}>
+    <div className={cn("grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 min-[480px]:gap-4 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4", className)}>
       <AnimatePresence mode="popLayout">
         {items.map((item) => (
           <MenuCard key={item.id} item={item} onSelect={onSelect} showCategory={showCategory} />

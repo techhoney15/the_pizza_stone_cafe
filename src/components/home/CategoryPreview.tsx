@@ -67,12 +67,11 @@ export function CategoryPreview() {
                     <span className={cn("block font-display leading-none font-medium italic", category.id === "pizza" ? "text-5xl sm:text-6xl" : "text-3xl")}>
                       {category.name}
                     </span>
-                    <span className="mt-2 block text-sm text-cream/80">
-                      {count} items · from <span className="price">{formatPrice(from)}</span>
-                    </span>
+                    <span className="mt-2 block text-sm text-cream/80">{count} items</span>
                   </span>
-                  <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-cream text-oven transition-colors duration-300 group-can-hover:bg-gold" aria-hidden>
-                    <ArrowRight className="size-5 -translate-x-6 opacity-0 transition-all duration-500 ease-brand group-can-hover:translate-x-0 group-can-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100" />
+                  <span className="price flex shrink-0 rotate-[-5deg] items-center gap-1 rounded-tile bg-cream px-3 py-1 font-hand text-2xl leading-none whitespace-nowrap text-tomato-deep shadow-warm-md transition-transform duration-500 ease-brand group-can-hover:rotate-[2deg] sm:text-3xl">
+                    from {formatPrice(from)}
+                    <ArrowRight className="size-0 opacity-0 transition-all duration-500 ease-brand group-can-hover:size-5 group-can-hover:opacity-100 group-focus-visible:size-5 group-focus-visible:opacity-100" aria-hidden />
                   </span>
                 </span>
               </Link>

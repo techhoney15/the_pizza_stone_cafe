@@ -2,6 +2,7 @@
 export const site = {
   name: "The Pizza Stone Café",
   shortName: "Pizza Stone Café",
+  owner: "Nitin Sharma",
   taglines: ["Good Food • Good Coffee • Good Vibes", "Great Pizza • Good Vibes • Great Times"],
   phone: "9882633000",
   phoneHref: "tel:+919882633000",

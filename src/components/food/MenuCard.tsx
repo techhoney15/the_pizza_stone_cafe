@@ -31,18 +31,19 @@ export function MenuCard({ item, onSelect, showCategory = false, className }: Me
         type="button"
         onClick={() => onSelect(item)}
         aria-label={`View details for ${item.name}`}
-        className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card text-left shadow-[0_1px_0_rgba(23,20,18,0.04)] transition-all duration-500 ease-out outline-none hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_24px_48px_-24px_rgba(23,20,18,0.35)] focus-visible:ring-3 focus-visible:ring-ring/60"
+        className="flex h-full w-full flex-row overflow-hidden rounded-2xl min-[480px]:flex-col border border-border/70 bg-card text-left shadow-[0_1px_0_rgba(23,20,18,0.04)] transition-all duration-500 ease-out outline-none hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_24px_48px_-24px_rgba(23,20,18,0.35)] focus-visible:ring-3 focus-visible:ring-ring/60"
       >
-        <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
-          <SmartImage asset={image} alt={item.name} sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, (min-width: 480px) 46vw, 92vw" className="size-full" imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.07]" />
+        <div className="relative w-28 shrink-0 self-stretch overflow-hidden bg-secondary min-[480px]:aspect-[4/3] min-[480px]:w-auto min-[480px]:self-auto">
+          <SmartImage asset={image} alt={item.name} sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, (min-width: 480px) 46vw, 7rem" className="size-full" imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.07]" />
           <div className="absolute inset-0 bg-gradient-to-t from-oven/45 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-90" />
           {image.origin === "cafe" && (
-            <span className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-basil/90 px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide text-cream uppercase shadow-sm backdrop-blur">
-              <Camera className="size-3" /> Real photo
+            <span className="absolute top-2 left-2 flex items-center gap-1 rounded-full bg-basil/90 p-1.5 text-[0.65rem] font-semibold tracking-wide text-cream uppercase shadow-sm backdrop-blur min-[480px]:top-3 min-[480px]:right-3 min-[480px]:left-auto min-[480px]:px-2.5 min-[480px]:py-1">
+              <Camera className="size-3" aria-hidden />
+              <span className="sr-only min-[480px]:not-sr-only">Real photo</span>
             </span>
           )}
           {item.portion && (
-            <span className="absolute top-3 left-3 rounded-full bg-cream/95 px-2.5 py-1 text-xs font-semibold text-oven shadow-sm backdrop-blur">
+            <span className="absolute bottom-2 left-2 rounded-full bg-cream/95 px-2 py-0.5 text-[0.65rem] min-[480px]:top-3 min-[480px]:bottom-auto min-[480px]:left-3 min-[480px]:px-2.5 min-[480px]:py-1 min-[480px]:text-xs font-semibold text-oven shadow-sm backdrop-blur">
               {item.portion}
             </span>
           )}
@@ -51,7 +52,7 @@ export function MenuCard({ item, onSelect, showCategory = false, className }: Me
           </span>
         </div>
 
-        <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+        <div className="flex min-w-0 flex-1 flex-col gap-2 p-3.5 min-[480px]:gap-3 min-[480px]:p-4 sm:p-5">
           <div className="flex items-start gap-2">
             <DietMark diet={item.diet} className="mt-1.5" />
             <div className="min-w-0">
@@ -60,7 +61,7 @@ export function MenuCard({ item, onSelect, showCategory = false, className }: Me
                   {categoryById[item.categoryId].name}
                 </p>
               )}
-              <h3 className="text-lg leading-snug font-semibold text-balance">{item.name}</h3>
+              <h3 className="text-base leading-snug font-semibold text-balance min-[480px]:text-lg">{item.name}</h3>
             </div>
           </div>
 

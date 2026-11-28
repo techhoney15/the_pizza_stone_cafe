@@ -8,7 +8,7 @@ export function prefetchMenu(): void {
   loadMenu().catch(() => undefined)
 }
 
-/** Primary navigation, shared by the header and the mobile drawer. */
+/** Primary page links shown in the header (the "Visit" anchor is added there). */
 export const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/menu", label: "Menu" },

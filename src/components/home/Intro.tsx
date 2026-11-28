@@ -69,6 +69,11 @@ export function Intro() {
               Pair them with a hot coffee or a frappuccino, cool off with a mojito or a shake, and finish with a chocolava
               or a brownie.
             </p>
+            <p className="pt-2">
+              <span className="font-hand text-3xl text-tomato-deep">{site.owner}</span>
+              <span className="sr-only">, </span>
+              <span className="label ml-3 text-basil">Owner</span>
+            </p>
           </Reveal>
 
           <RevealGroup as="dl" className="mt-12 grid grid-cols-2 overflow-hidden rounded-card border border-crust bg-crust/60 sm:grid-cols-4 [&>*]:bg-parchment" stagger={0.08}>

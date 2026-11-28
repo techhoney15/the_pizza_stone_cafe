@@ -13,7 +13,7 @@ npm run lint
 
 | Path                    | Page                                                         |
 | ----------------------- | ------------------------------------------------------------ |
-| `/`                     | Homepage: hero, intro, featured items, categories, pizza board, CTA |
+| `/`                     | Homepage: hero with highlighted menu-category shortcuts, intro, featured items, categories, pizza board, CTA |
 | `/menu`                 | Full digital menu with search and category filters           |
 | `/menu?category=<id>`   | Menu filtered to a single category, e.g. `?category=pizza`   |
 
